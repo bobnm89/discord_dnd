@@ -267,22 +267,24 @@ def level_up(character: dict, classes: list[dict]) -> dict:
     }
 
 
-def rest(character: dict, kind: str, hit_die_sides: int) -> dict:
+def rest(character: dict, kind: str, hit_die_sides: int, dice: int = 1) -> dict:
     con = ability_mod(character.get("con", 10))
     if kind == "long":
         character["hp_current"] = int(character.get("hp_max", 1))
         character["temp_hp"] = 0
         character["hit_dice_left"] = max(1, int(character.get("level", 1)) // 2)
         return {"kind": "long", "hp_current": character["hp_current"], "hit_dice_left": character["hit_dice_left"]}
-    # short rest: spend up to all remaining hit dice
-    spent = int(character.get("hit_dice_left", 0))
+    # short rest: spend the requested number of hit dice (default one), never more than are left
+    left = int(character.get("hit_dice_left", 0))
+    spent = max(0, min(int(dice), left))
     healed = 0
     for _ in range(spent):
         healed += roll_die(hit_die_sides) + con
     healed = max(0, healed)
     character["hp_current"] = min(int(character.get("hp_max", 1)), int(character.get("hp_current", 1)) + healed)
-    character["hit_dice_left"] = 0
-    return {"kind": "short", "healed": healed, "spent": spent, "hp_current": character["hp_current"]}
+    character["hit_dice_left"] = left - spent
+    return {"kind": "short", "healed": healed, "spent": spent,
+            "hit_dice_left": character["hit_dice_left"], "hp_current": character["hp_current"]}
 
 
 def encumbrance(total_weight: float, strength: int) -> dict:

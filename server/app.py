@@ -519,10 +519,11 @@ def character_rest(character_id: int, payload: dict = Body(default={})):
     kind = str(payload.get("kind", "long"))
     if kind not in ("short", "long"):
         raise HTTPException(400, "kind must be short or long")
+    dice = max(1, min(20, int(payload.get("dice", 1) or 1)))
     with db.connect() as conn:
         ch = decode("characters", fetch_or_404(conn, "characters", character_id))
         d = character_derived(ch)
-        result = rules.rest(ch, kind, d["hit_die_sides"])
+        result = rules.rest(ch, kind, d["hit_die_sides"], dice)
         update_row(conn, "characters", character_id, {
             "hp_current": ch["hp_current"], "temp_hp": ch["temp_hp"],
             "hit_dice_left": ch["hit_dice_left"], "updated_at": now(),

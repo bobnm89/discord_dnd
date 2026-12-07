@@ -259,7 +259,9 @@ export async function openCharacterSheet(id) {
   box.el.querySelectorAll("[data-rest]").forEach((b) => b.addEventListener("click", async () => {
     try {
       const res = await api.post(`/api/characters/${id}/rest`, { kind: b.dataset.rest });
-      toast(b.dataset.rest === "long" ? "Long rest complete. Hit points restored." : `Short rest: regained ${res.healed} HP.`);
+      toast(b.dataset.rest === "long"
+        ? `Long rest complete. Hit points restored, ${res.character.hit_dice_left} hit dice available.`
+        : `Short rest: spent ${res.spent} hit die, regained ${res.healed} HP (${res.hit_dice_left} left).`);
       await reopen();
     } catch (err) { toast(err.message, "error"); }
   }));
