@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Ember &amp; Ink — Campaign Console</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23141618' d='M0 0h24v24H0z'/%3E%3Cpath fill='none' stroke='%23b08d4f' stroke-width='1.5' d='M12 3l8 4.6v8.8L12 21l-8-4.6V7.6L12 3zm0 0L8.4 10l3.6 8 3.6-8L12 3zM4 7.6l8 2.4 8-2.4'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <!-- icon sprite -->
+  <svg aria-hidden="true" class="sprite" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-d20" viewBox="0 0 24 24"><path d="M12 2.6 21 8v8l-9 5.4L3 16V8l9-5.4Z"/><path d="M12 2.6 8.2 10l3.8 9M12 2.6 15.8 10l-3.8 9M3 8l9 2 9-2M8.2 10h7.6"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3.5 11.2 12 4l8.5 7.2"/><path d="M5.8 9.8V20h12.4V9.8"/><path d="M9.6 20v-5.6h4.8V20"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8.4" r="3.2"/><path d="M2.8 19.6c.3-3.2 2.9-5.2 6.2-5.2s5.9 2 6.2 5.2"/><path d="M16 5.7a3 3 0 0 1 0 5.7M17.6 14.9c2.1.5 3.4 2.1 3.6 4.5"/></symbol>
+    <symbol id="i-backpack" viewBox="0 0 24 24"><path d="M7 8.5A5 5 0 0 1 12 4a5 5 0 0 1 5 4.5V20H7V8.5Z"/><path d="M9.4 4.4V7M14.6 4.4V7M9.5 11.5h5v4h-5zM7 16.5h10"/></symbol>
+    <symbol id="i-map" viewBox="0 0 24 24"><path d="m3 6.5 6-2 6 2 6-2v13l-6 2-6-2-6 2v-13Z"/><path d="M9 4.5v13M15 6.5v13"/></symbol>
+    <symbol id="i-swords" viewBox="0 0 24 24"><path d="M4 3.5h3.2L18.5 15l-1.7 1.7L4 4.9V3.5Z"/><path d="m15.2 16.6 2.1 2.1M3.6 20.4 10 14M20 3.5h-3.2L5.5 15l1.7 1.7L20 4.9V3.5Z"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6.3C10.4 4.9 8.2 4.2 4.5 4.2v13.6c3.7 0 5.9.7 7.5 2.1 1.6-1.4 3.8-2.1 7.5-2.1V4.2c-3.7 0-5.9.7-7.5 2.1Z"/><path d="M12 6.3v13.6"/></symbol>
+    <symbol id="i-scroll" viewBox="0 0 24 24"><path d="M6.5 4h11A2.5 2.5 0 0 1 20 6.5v1H8V6.5A2.5 2.5 0 0 0 6.5 4Z"/><path d="M6.5 4A2.5 2.5 0 0 0 4 6.5v11A2.5 2.5 0 0 0 6.5 20h11a2.5 2.5 0 0 0 2.5-2.5v-9"/><path d="M8 11h8M8 14.5h5.5"/></symbol>
+    <symbol id="i-dice" viewBox="0 0 24 24"><path d="M12 2.8 20.4 7v10L12 21.2 3.6 17V7L12 2.8Z"/><path d="M12 2.8 8.4 9.8l3.6 8.2 3.6-8.2L12 2.8ZM3.6 7l8.4 2.8L20.4 7"/></symbol>
+    <symbol id="i-speaker" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.2v13.6L7.5 14.5H4v-5Z"/><path d="M15.5 8.6a5 5 0 0 1 0 6.8M18 6.1a8.5 8.5 0 0 1 0 11.8"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="m4 20 1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L8 19l-4 1Z"/><path d="m14.5 6.5 3 3"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4.5 6.5h15M9 6.5V4h6v2.5M6.5 6.5 7.5 20h9l1-13.5M10 10.5v6M14 10.5v6"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4.5M7.5 8.5 12 4l4.5 4.5"/><path d="M4.5 15v4.5h15V15"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11.5M7.5 11l4.5 4.5 4.5-4.5"/><path d="M4.5 15v4.5h15V15"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="1.5"/><circle cx="9" cy="10" r="1.6"/><path d="m4.5 17 5-5 3.5 3.5L16 12l4 5"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12s3.4-6 9.5-6 9.5 6 9.5 6-3.4 6-9.5 6-9.5-6-9.5-6Z"/><circle cx="12" cy="12" r="2.7"/></symbol>
+    <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M4 4l16 16"/><path d="M9.6 5.9A9.9 9.9 0 0 1 12 6c6.1 0 9.5 6 9.5 6a15 15 0 0 1-2.2 2.9M6.3 7.9A15 15 0 0 0 2.5 12s3.4 6 9.5 6a9.6 9.6 0 0 0 3.2-.5"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></symbol>
+    <symbol id="i-ruler" viewBox="0 0 24 24"><path d="m3.5 15.5 12-12 5 5-12 12-5-5Z"/><path d="m7 12 2 2M10 9l2 2M13 6l2 2"/></symbol>
+    <symbol id="i-hand" viewBox="0 0 24 24"><path d="M8 12.5V6.2a1.5 1.5 0 0 1 3 0v5M11 11V4.8a1.5 1.5 0 0 1 3 0V11M14 11V6a1.5 1.5 0 0 1 3 0v7.5c0 4-2.2 6.5-5.8 6.5-2.5 0-4-1.2-5-3.4L4.6 13a1.5 1.5 0 0 1 2.6-1.5L8 12.8"/><path d="M17 9a1.5 1.5 0 0 1 3 0v4"/></symbol>
+    <symbol id="i-pointer" viewBox="0 0 24 24"><path d="m5 3.5 13 7.2-5.5 1.5 3.4 6.4-2.4 1.2-3.4-6.3L5 17.5v-14Z"/></symbol>
+    <symbol id="i-fog" viewBox="0 0 24 24"><path d="M6.5 9a4 4 0 0 1 7.7-1.4A3.5 3.5 0 0 1 19 11a3 3 0 0 1-1 2.2"/><path d="M4 13h11M7 16.5h12M4.5 19h9"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m5.5 5.5 13 13M18.5 5.5l-13 13"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m4.5 12.5 5 5 10-11"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.2"/><path d="m15.2 15.2 4.3 4.3"/></symbol>
+    <symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="m14.5 5.5-6.5 6.5 6.5 6.5"/></symbol>
+    <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9.5 5.5 6.5 6.5-6.5 6.5"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.2 13.5a7.8 7.8 0 0 0 0-3l2-1.5-2-3.4-2.4 1a8 8 0 0 0-2.6-1.5L14 2.5h-4l-.2 2.6A8 8 0 0 0 7.2 6.6l-2.4-1-2 3.4 2 1.5a7.8 7.8 0 0 0 0 3l-2 1.5 2 3.4 2.4-1a8 8 0 0 0 2.6 1.5l.2 2.6h4l.2-2.6a8 8 0 0 0 2.6-1.5l2.4 1 2-3.4-2-1.5Z"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3.2 19.5 6v6c0 4.4-3 7.4-7.5 8.8C7.5 19.4 4.5 16.4 4.5 12V6L12 3.2Z"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.4-7.5-9.4A4.4 4.4 0 0 1 12 7.5a4.4 4.4 0 0 1 7.5 3.1C19.5 15.6 12 20 12 20Z"/></symbol>
+    <symbol id="i-sword" viewBox="0 0 24 24"><path d="M6 3.5h2.8L19.5 15l-1.9 1.9L6 5.5V3.5Z"/><path d="m14.8 16.6 2.2 2.2M3.8 20.2 10.5 13.5M20 3.5h-3.2l1.4 3.2"/></symbol>
+    <symbol id="i-goat" viewBox="0 0 24 24"><path d="m4 16 5-9h6l5 9M7 16h10M9 16v4M15 16v4"/><path d="M12 7v9"/></symbol>
+    <symbol id="i-swap" viewBox="0 0 24 24"><path d="M4 8h13.5L14 4.5M20 16H6.5L10 19.5"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M7.5 4.8v14.4L19 12 7.5 4.8Z"/></symbol>
+    <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6.5" y="6.5" width="11" height="11" rx="1"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3.5 2.6 5.4 5.9.8-4.3 4.1 1.1 5.9-5.3-2.9-5.3 2.9 1.1-5.9L3.5 9.7l5.9-.8L12 3.5Z"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13.5 2.5 5 13.5h5.5L10 21.5 19 10h-5.5l0-7.5Z"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 15.5A8.5 8.5 0 0 1 8.5 4a8.5 8.5 0 1 0 11.5 11.5Z"/></symbol>
+    <symbol id="i-crown" viewBox="0 0 24 24"><path d="m4 8 4 3 4-6 4 6 4-3-1.5 10.5h-13L4 8Z"/><path d="M6.5 18.5h11"/></symbol>
+  </svg>
+
+  <div class="app" id="app">
+    <aside class="rail" aria-label="Main navigation">
+      <div class="brand">
+        <span class="brand-mark"><svg class="icon"><use href="#i-d20"/></svg></span>
+        <span class="brand-text">
+          <span class="brand-name">Ember &amp; Ink</span>
+          <span class="brand-sub">Campaign console</span>
+        </span>
+      </div>
+
+      <div class="campaign-block">
+        <span class="campaign-label">Current campaign</span>
+        <button class="campaign-current" id="campaign-switch-btn" type="button">
+          <span class="campaign-current-name" id="rail-campaign-name">—</span>
+          <svg class="icon icon-sm"><use href="#i-swap"/></svg>
+        </button>
+        <span class="campaign-meta" id="rail-campaign-meta"></span>
+      </div>
+
+      <nav class="nav" aria-label="Sections">
+        <button class="nav-item" type="button" data-view="dashboard">
+          <svg class="icon"><use href="#i-home"/></svg><span>Dashboard</span>
+        </button>
+        <button class="nav-item" type="button" data-view="characters">
+          <svg class="icon"><use href="#i-users"/></svg><span>Party</span>
+        </button>
+        <button class="nav-item" type="button" data-view="inventory">
+          <svg class="icon"><use href="#i-backpack"/></svg><span>Inventory</span>
+        </button>
+        <button class="nav-item" type="button" data-view="maps">
+          <svg class="icon"><use href="#i-map"/></svg><span>Battle maps</span>
+        </button>
+        <button class="nav-item" type="button" data-view="combat">
+          <svg class="icon"><use href="#i-swords"/></svg><span>Combat</span>
+        </button>
+        <button class="nav-item" type="button" data-view="world">
+          <svg class="icon"><use href="#i-scroll"/></svg><span>World</span>
+        </button>
+      </nav>
+
+      <div class="rail-footer">
+        <button class="rail-action" id="campaign-menu-btn" type="button">
+          <svg class="icon icon-sm"><use href="#i-settings"/></svg><span>Campaign menu</span>
+        </button>
+        <div class="save-state" id="save-state" data-state="saved">
+          <span class="save-dot"></span><span class="save-text">All changes saved</span>
+        </div>
+      </div>
+    </aside>
+
+    <div class="stage">
+      <header class="topbar">
+        <div class="topbar-heading">
+          <h1 id="view-title">Dashboard</h1>
+          <p class="view-subtitle" id="view-subtitle"></p>
+        </div>
+        <div class="topbar-actions">
+          <button class="btn btn-ghost" id="narrator-btn" type="button" title="Narrator voice (N)">
+            <svg class="icon icon-sm"><use href="#i-speaker"/></svg><span>Narrator</span>
+          </button>
+          <button class="btn btn-ghost" id="dice-btn" type="button" title="Dice tray (D)">
+            <svg class="icon icon-sm"><use href="#i-dice"/></svg><span>Dice</span>
+          </button>
+        </div>
+      </header>
+      <main class="view" id="view" tabindex="-1"></main>
+    </div>
+  </div>
+
+  <!-- Narrator drawer -->
+  <div class="scrim" id="scrim" hidden></div>
+  <aside class="drawer" id="narrator-drawer" hidden aria-label="Narrator voice" aria-modal="true">
+    <header class="drawer-head">
+      <div>
+        <h2>Narrator</h2>
+        <p class="muted">Give the table a voice between characters.</p>
+      </div>
+      <button class="icon-btn" type="button" data-close-drawer aria-label="Close narrator">
+        <svg class="icon"><use href="#i-close"/></svg>
+      </button>
+    </header>
+    <div class="drawer-body">
+      <label class="field">
+        <span class="field-label">Words to speak</span>
+        <textarea id="narrator-text" class="input" rows="6" placeholder="The wind carries ash across the moor…"></textarea>
+      </label>
+      <div id="narrator-voice-mount"></div>
+      <div class="row row-actions">
+        <button class="btn btn-primary" id="narrator-speak" type="button">
+          <svg class="icon icon-sm"><use href="#i-speaker"/></svg><span>Speak</span>
+        </button>
+        <button class="btn btn-ghost" id="narrator-stop" type="button">
+          <svg class="icon icon-sm"><use href="#i-stop"/></svg><span>Stop</span>
+        </button>
+      </div>
+      <p class="hint">Voices come from Windows through your browser. If none appear, open this app in Microsoft Edge or Chrome.</p>
+    </div>
+  </aside>
+
+  <!-- Dice tray -->
+  <section class="dice-tray" id="dice-tray" hidden aria-label="Dice tray">
+    <header class="dice-head">
+      <h2>Dice tray</h2>
+      <button class="icon-btn" type="button" data-close-dice aria-label="Close dice tray">
+        <svg class="icon"><use href="#i-close"/></svg>
+      </button>
+    </header>
+    <div class="dice-buttons" id="dice-buttons"></div>
+    <form class="dice-form" id="dice-form">
+      <input class="input" id="dice-expr" name="expr" type="text" value="1d20" spellcheck="false" aria-label="Dice expression">
+      <button class="btn btn-primary" type="submit">Roll</button>
+    </form>
+    <div class="dice-result" id="dice-result" aria-live="polite">
+      <span class="dice-result-total">—</span>
+      <span class="dice-result-detail">Pick a die or enter an expression</span>
+    </div>
+    <ol class="dice-log" id="dice-log"></ol>
+  </section>
+
+  <div id="modal-root"></div>
+  <div id="toast-root" class="toast-root" aria-live="polite"></div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

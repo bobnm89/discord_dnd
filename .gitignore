@@ -1,0 +1,7 @@
+data/*.db
+data/*.db-wal
+data/*.db-shm
+audio/*.wav
+__pycache__/
+*.pyc
+shots/
