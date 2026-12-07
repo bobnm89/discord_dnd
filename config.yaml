@@ -1,0 +1,19 @@
+model_list:
+  # Name Claude Code will ask for -> TokenMe's OpenAI-compatible endpoint
+  - model_name: deepseek-v4.1-flash
+    litellm_params:
+      model: openai/deepseek-ai/deepseek-v4.1-flash-1017
+      api_base: https://api.tokenme.limited/api/v1
+      api_key: os.environ/TOKENME_API_KEY
+  # Safety net: any other model name Claude Code sends (e.g. claude-*) goes to the same model
+  - model_name: "*"
+    litellm_params:
+      model: openai/deepseek-ai/deepseek-v4.1-flash-1017
+      api_base: https://api.tokenme.limited/api/v1
+      api_key: os.environ/TOKENME_API_KEY
+
+litellm_settings:
+  drop_params: true   # silently drop Anthropic-only params the backend doesn't support
+
+general_settings:
+  master_key: sk-litellm-local   # local-only key Claude Code uses to talk to the proxy
